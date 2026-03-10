@@ -56,3 +56,11 @@ DELETE /api/student/{id}
 ## Author
 
 Developed by Furtheen
+
+## Application Screenshots
+
+![UI](screenshots/ui.png)
+
+![ADD](screenshots/add.png)
+
+![Table](screenshots/table.png)
