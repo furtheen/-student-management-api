@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Student Manager</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+display:flex;
+justify-content:center;
+padding-top:40px;
+}
+
+.container{
+background:white;
+padding:30px;
+width:700px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+h1{
+text-align:center;
+}
+
+input{
+padding:10px;
+margin:5px;
+width:30%;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+padding:10px 15px;
+background:#007bff;
+border:none;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#007bff;
+color:white;
+}
+
+.edit{
+background:#28a745;
+}
+
+.delete{
+background:#dc3545;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Student Management System</h1>
+
+<div>
+
+<input id="name" placeholder="Name">
+<input id="department" placeholder="Department">
+<input id="age" placeholder="Age">
+
+<button onclick="addStudent()">Add Student</button>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Department</th>
+<th>Age</th>
+<th>Actions</th>
+</tr>
+
+</thead>
+
+<tbody id="studentTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+let editingId=null
+
+async function loadStudents(){
+
+let res=await fetch("/api/student")
+let students=await res.json()
+
+let table=document.getElementById("studentTable")
+table.innerHTML=""
+
+students.forEach(s=>{
+
+table.innerHTML+=`
+<tr>
+<td>${s.id}</td>
+<td>${s.name}</td>
+<td>${s.department}</td>
+<td>${s.age}</td>
+<td>
+<button class="edit" onclick="editStudent(${s.id},'${s.name}','${s.department}',${s.age})">Edit</button>
+<button class="delete" onclick="deleteStudent(${s.id})">Delete</button>
+</td>
+</tr>
+`
+
+})
+
+}
+
+async function addStudent(){
+
+let name=document.getElementById("name").value
+let department=document.getElementById("department").value
+let age=parseInt(document.getElementById("age").value)
+
+let method="POST"
+let url="/api/student"
+
+if(editingId!=null){
+
+method="PUT"
+url="/api/student/"+editingId
+
+}
+
+await fetch(url,{
+method:method,
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+name:name,
+department:department,
+age:age
+})
+})
+
+editingId=null
+
+document.getElementById("name").value=""
+document.getElementById("department").value=""
+document.getElementById("age").value=""
+
+loadStudents()
+
+}
+
+function editStudent(id,name,department,age){
+
+editingId=id
+
+document.getElementById("name").value=name
+document.getElementById("department").value=department
+document.getElementById("age").value=age
+
+}
+
+async function deleteStudent(id){
+
+await fetch("/api/student/"+id,{
+method:"DELETE"
+})
+
+loadStudents()
+
+}
+
+loadStudents()
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "Version": 1,
+  "Hash": "u44LVaFOVQmOPcoP7FnvQnnNbi7dEgmyKvT0aemkBn8=",
+  "Source": "StudentAPI",
+  "BasePath": "_content/StudentAPI",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "StudentAPI\\wwwroot",
+      "Source": "StudentAPI",
+      "ContentRoot": "C:\\Users\\furth\\StudentAPI\\wwwroot\\",
+      "BasePath": "_content/StudentAPI",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\furth\\StudentAPI\\wwwroot\\index.html",
+      "SourceId": "StudentAPI",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\furth\\StudentAPI\\wwwroot\\",
+      "BasePath": "_content/StudentAPI",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\index.html"
+    }
+  ]
+}
